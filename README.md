@@ -37,9 +37,9 @@ Exemplo de dados:
 ```sql
 insert into contacts (name, phone)
 values
-  ('Maria', '5511999999999'),
-  ('Joao', '5511888888888'),
-  ('Ana', '5511777777777');
+  ('Pedro', '5511999999999'),
+  ('Maria', '5511888888888'),
+  ('Thais', '5511777777777');
 ```
 
 ## Configuracao do ambiente
