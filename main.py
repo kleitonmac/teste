@@ -207,6 +207,14 @@ def mask_phone(phone: str) -> str:
     return f"****{clean_phone[-4:]}"
 
 
+def format_request_error(error: requests.RequestException) -> str:
+    response = getattr(error, "response", None)
+    if response is None:
+        return error.__class__.__name__
+
+    return f"{error.__class__.__name__} status={response.status_code}"
+
+
 def print_contacts(contacts: List[Dict[str, Any]]) -> None:
     if not contacts:
         print("Nenhum contato encontrado.")
@@ -248,12 +256,15 @@ def run(list_contacts: bool = False) -> None:
             try:
                 send_message_zapi(env, contact["phone"], message)
                 sent_count += 1
-                print(f"Mensagem enviada para {contact['name']} ({contact['phone']})")
+                print(
+                    f"Mensagem enviada para {contact['name']} "
+                    f"({mask_phone(contact['phone'])})"
+                )
             except requests.RequestException as error:
                 error_count += 1
                 print(
                     f"Erro ao enviar mensagem para {contact['name']} "
-                    f"({contact['phone']}): {error}"
+                    f"({mask_phone(contact['phone'])}): {format_request_error(error)}"
                 )
 
         print(f"Mensagens enviadas: {sent_count}")
